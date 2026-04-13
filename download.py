@@ -1,18 +1,21 @@
 import yt_dlp
 import sys
+import os
 
 query = sys.argv[1]
+
+DOWNLOAD_PATH = r"D:\GetMusicDownloads"
 
 ydl_opts = {
     'format': 'bestaudio/best',
     'nocheckcertificate': True,
     'default_search': 'ytsearch1',
+    'outtmpl': os.path.join(DOWNLOAD_PATH, '%(title)s.%(ext)s'),
     'postprocessors': [{
         'key': 'FFmpegExtractAudio',
         'preferredcodec': 'mp3',
         'preferredquality': '192',
     }],
-    'outtmpl': '%(title)s.%(ext)s',
 }
 
 try:
