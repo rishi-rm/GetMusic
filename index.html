@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="song">
+    <input type="text" id="artist">
+    <button onclick="download()">download</button>
+
+    <script>
+        async function download(){
+            const songValue = document.querySelector("#song").value
+            const artistValue = document.querySelector("#artist").value
+
+            await fetch("http://localhost:3000/download", {
+                method: "POST",
+                headers:{
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    song: songValue,
+                    artist: artistValue
+                })
+            }).then(res=> res.json()).then(data=>console.log(data)).catch(err=>console.error(err)
+            )
+        }
+    </script>
+</body>
+</html>
